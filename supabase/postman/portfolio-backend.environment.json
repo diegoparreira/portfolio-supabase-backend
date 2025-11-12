@@ -1,0 +1,13 @@
+{
+    "id": "portfolio-backend-local-env",
+    "name": "Portfolio Backend - Local",
+    "values": [
+        { "key": "SUPABASE_URL", "value": "http://localhost:54321", "enabled": true },
+        { "key": "SUPABASE_ANON_KEY", "value": "", "enabled": true },
+        { "key": "SUPABASE_SERVICE_ROLE_KEY", "value": "", "enabled": true }
+    ],
+    "timestamp": 0,
+    "_postman_variable_scope": "environment",
+    "_postman_exported_at": "2025-11-05T00:00:00.000Z",
+    "_postman_exported_using": "Postman/10.0"
+}

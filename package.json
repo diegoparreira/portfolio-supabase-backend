@@ -1,0 +1,18 @@
+{
+    "name": "portfolio-backend-v2",
+    "version": "0.1.0",
+    "type": "module",
+    "scripts": {
+        "upload:projects": "node ./scripts/upload_projects_media.js",
+        "deploy:help": "echo 'See DEPLOYMENT.md for full deployment guide'",
+        "gen:types": "supabase gen types typescript --linked > supabase/functions/_shared/types/database.types.ts",
+        "gen:types-local": "supabase gen types typescript --local > supabase/functions/_shared/types/database.types.ts",
+        "logs:health": "supabase functions logs health --linked",
+        "logs:projects": "supabase functions logs get-projects --linked",
+        "logs:media": "supabase functions logs get-media --linked"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "^2.0.0",
+        "mime": "^3.0.0"
+    }
+}

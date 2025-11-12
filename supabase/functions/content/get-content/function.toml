@@ -1,0 +1,7 @@
+[function]
+name = "get-content"
+version = "0.1.0"
+runtime = "edge"
+
+[env]
+

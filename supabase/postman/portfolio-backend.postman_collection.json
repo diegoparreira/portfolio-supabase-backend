@@ -1,0 +1,112 @@
+{
+    "info": {
+        "name": "Portfolio Backend (Supabase) - Local",
+        "_postman_id": "d8f2b6e2-portfolio-backend",
+        "description": "Collection to test public Edge Functions for the portfolio backend.\nSet environment variables before using: SUPABASE_URL and SUPABASE_ANON_KEY.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Get Projects - List",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "apikey", "value": "{{SUPABASE_ANON_KEY}}" },
+                    { "key": "Authorization", "value": "Bearer {{SUPABASE_ANON_KEY}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{SUPABASE_URL}}/functions/v1/get_projects",
+                    "host": ["{{SUPABASE_URL}}"],
+                    "path": ["functions", "v1", "get_projects"]
+                }
+            }
+        },
+        {
+            "name": "Get Project by Slug",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "apikey", "value": "{{SUPABASE_ANON_KEY}}" },
+                    { "key": "Authorization", "value": "Bearer {{SUPABASE_ANON_KEY}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{SUPABASE_URL}}/functions/v1/get_projects?slug=chef-claude",
+                    "host": ["{{SUPABASE_URL}}"],
+                    "path": ["functions", "v1", "get_projects"],
+                    "query": [{ "key": "slug", "value": "chef-claude" }]
+                }
+            }
+        },
+        {
+            "name": "Get Certifications",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "apikey", "value": "{{SUPABASE_ANON_KEY}}" },
+                    { "key": "Authorization", "value": "Bearer {{SUPABASE_ANON_KEY}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{SUPABASE_URL}}/functions/v1/get_certifications",
+                    "host": ["{{SUPABASE_URL}}"],
+                    "path": ["functions", "v1", "get_certifications"]
+                }
+            }
+        },
+        {
+            "name": "Get Skills",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "apikey", "value": "{{SUPABASE_ANON_KEY}}" },
+                    { "key": "Authorization", "value": "Bearer {{SUPABASE_ANON_KEY}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{SUPABASE_URL}}/functions/v1/get_skills",
+                    "host": ["{{SUPABASE_URL}}"],
+                    "path": ["functions", "v1", "get_skills"]
+                }
+            }
+        },
+        {
+            "name": "Get Site Content (hero en)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "apikey", "value": "{{SUPABASE_ANON_KEY}}" },
+                    { "key": "Authorization", "value": "Bearer {{SUPABASE_ANON_KEY}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{SUPABASE_URL}}/functions/v1/get_site_content?slug=hero&locale=en",
+                    "host": ["{{SUPABASE_URL}}"],
+                    "path": ["functions", "v1", "get_site_content"],
+                    "query": [
+                        { "key": "slug", "value": "hero" },
+                        { "key": "locale", "value": "en" }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Media for Project (example)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "apikey", "value": "{{SUPABASE_ANON_KEY}}" },
+                    { "key": "Authorization", "value": "Bearer {{SUPABASE_ANON_KEY}}" },
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{SUPABASE_URL}}/functions/v1/get_media?slug=chef-claude",
+                    "host": ["{{SUPABASE_URL}}"],
+                    "path": ["functions", "v1", "get_media"],
+                    "query": [{ "key": "slug", "value": "chef-claude" }]
+                }
+            }
+        }
+    ]
+}

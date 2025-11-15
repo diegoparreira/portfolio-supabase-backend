@@ -365,7 +365,14 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/skills/get-skills/index.ts"
 
+[functions.get-skills-for-project]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/skills/get-skills-for-project/index.ts"
+
 [functions.get-content]
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/content/get-content/index.ts"
+
+

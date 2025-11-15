@@ -1,0 +1,7 @@
+[function]
+name = "get-skills-for-project"
+version = "0.1.0"
+runtime = "edge"
+
+[env]
+

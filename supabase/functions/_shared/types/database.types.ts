@@ -125,6 +125,63 @@ export type Database = {
             referencedRelation: "projects_with_media"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "media_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "v_projects_with_skills"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      project_skills: {
+        Row: {
+          created_at: string | null
+          order: number | null
+          project_id: string
+          skill_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          order?: number | null
+          project_id: string
+          skill_id: string
+        }
+        Update: {
+          created_at?: string | null
+          order?: number | null
+          project_id?: string
+          skill_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_skills_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_skills_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects_with_media"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_skills_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "v_projects_with_skills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_skills_skill_id_fkey"
+            columns: ["skill_id"]
+            isOneToOne: false
+            referencedRelation: "skills"
+            referencedColumns: ["id"]
+          },
         ]
       }
       projects: {
@@ -219,25 +276,31 @@ export type Database = {
       }
       skills: {
         Row: {
+          color: string | null
           created_at: string | null
           favorite: boolean | null
-          icon_url: string | null
+          icon_link: string | null
           id: string
           name: string
+          updated_at: string | null
         }
         Insert: {
+          color?: string | null
           created_at?: string | null
           favorite?: boolean | null
-          icon_url?: string | null
+          icon_link?: string | null
           id?: string
           name: string
+          updated_at?: string | null
         }
         Update: {
+          color?: string | null
           created_at?: string | null
           favorite?: boolean | null
-          icon_url?: string | null
+          icon_link?: string | null
           id?: string
           name?: string
+          updated_at?: string | null
         }
         Relationships: []
       }
@@ -262,6 +325,66 @@ export type Database = {
           technologies: Json | null
           type: string | null
           updated_at: string | null
+        }
+        Relationships: []
+      }
+      v_projects_with_skills: {
+        Row: {
+          created_at: string | null
+          description: Json | null
+          favorite: boolean | null
+          features: Json | null
+          github_url: string | null
+          id: string | null
+          live_url: string | null
+          name: Json | null
+          repo_private: boolean | null
+          results: Json | null
+          roles: Json | null
+          skills: Json | null
+          slug: string | null
+          stack: Json | null
+          technologies: Json | null
+          type: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: Json | null
+          favorite?: boolean | null
+          features?: Json | null
+          github_url?: string | null
+          id?: string | null
+          live_url?: string | null
+          name?: Json | null
+          repo_private?: boolean | null
+          results?: Json | null
+          roles?: Json | null
+          skills?: never
+          slug?: string | null
+          stack?: Json | null
+          technologies?: Json | null
+          type?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: Json | null
+          favorite?: boolean | null
+          features?: Json | null
+          github_url?: string | null
+          id?: string | null
+          live_url?: string | null
+          name?: Json | null
+          repo_private?: boolean | null
+          results?: Json | null
+          roles?: Json | null
+          skills?: never
+          slug?: string | null
+          stack?: Json | null
+          technologies?: Json | null
+          type?: string | null
+          updated_at?: string | null
         }
         Relationships: []
       }

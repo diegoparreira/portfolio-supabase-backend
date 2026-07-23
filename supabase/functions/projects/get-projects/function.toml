@@ -1,5 +1,5 @@
 [function]
-name = "get-projects"
+name = "create-project"
 version = "0.1.0"
 runtime = "edge"
 

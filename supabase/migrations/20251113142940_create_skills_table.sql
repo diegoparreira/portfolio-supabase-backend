@@ -63,14 +63,13 @@ WITH src(name, icon_link) AS (
     ('MirageJS',     'https://avatars.githubusercontent.com/u/47899903?s=200&v=4'),
     ('Node.js',      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg'),
     ('PostgreSQL',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'),
-    ('Typescript',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'),
     ('HTML5',        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'),
     ('CSS3',         'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg'),
     ('Git',          'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'),
     ('AWS',          'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/768px-Amazon_Web_Services_Logo.svg.png'),
     ('Python',       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'),
     ('Javascript',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'),
-    ('Docker',       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg'),
+    ('Docker',       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg')
 )
 , canon AS (
   SELECT CASE WHEN lower(name) = 'typescript' THEN 'TypeScript' ELSE name END AS name, icon_link
@@ -92,7 +91,9 @@ WHERE s.id = m.sid
   AND (s.name IS DISTINCT FROM m.name OR (m.icon_link IS NOT NULL AND s.icon_link IS DISTINCT FROM m.icon_link));
 
 -- Insert any missing skills (redefine CTEs for this statement)
-WITH src(name, icon_link) AS ('React',        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'),
+WITH src(name, icon_link) AS (
+  VALUES
+    ('React',        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'),
     ('Supabase',     'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg'),
     ('Hugging Face API', 'https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg'),
     ('TypeScript',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'),
@@ -101,7 +102,6 @@ WITH src(name, icon_link) AS ('React',        'https://cdn.jsdelivr.net/gh/devic
     ('MirageJS',     'https://avatars.githubusercontent.com/u/47899903?s=200&v=4'),
     ('Node.js',      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg'),
     ('PostgreSQL',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg'),
-    ('Typescript',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'),
     ('HTML5',        'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg'),
     ('CSS3',         'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg'),
     ('Git',          'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'),
@@ -109,6 +109,7 @@ WITH src(name, icon_link) AS ('React',        'https://cdn.jsdelivr.net/gh/devic
     ('Python',       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'),
     ('Javascript',   'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'),
     ('Docker',       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg')
+)
 , canon AS (
   SELECT CASE WHEN lower(name) = 'typescript' THEN 'TypeScript' ELSE name END AS name, icon_link
   FROM src
@@ -120,49 +121,73 @@ LEFT JOIN skills s ON lower(s.name) = lower(c.name)
 WHERE s.id IS NULL;
 
 -- 4) Backfill project -> skills relations (handles name aliases; idempotent)
-WITH rel(project_id, skill_name, ord) AS (
-  VALUES
-    -- c35f8b17-31d5-44ea-a1f6-c2a936de0cfd
-    ('c35f8b17-31d5-44ea-a1f6-c2a936de0cfd'::uuid, 'React', 1),
-    ('c35f8b17-31d5-44ea-a1f6-c2a936de0cfd'::uuid, 'Supabase', 2),
-    ('c35f8b17-31d5-44ea-a1f6-c2a936de0cfd'::uuid, 'Hugging Face API', 3),
-    ('c35f8b17-31d5-44ea-a1f6-c2a936de0cfd'::uuid, 'TypeScript', 4),
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'projects'
+      AND column_name = 'technologies'
+  ) THEN
 
-    -- 45b522f5-a849-4bb8-8a4f-029a59b7f441
-    ('45b522f5-a849-4bb8-8a4f-029a59b7f441'::uuid, 'React', 1),
-    ('45b522f5-a849-4bb8-8a4f-029a59b7f441'::uuid, 'TypeScript', 2),
-    ('45b522f5-a849-4bb8-8a4f-029a59b7f441'::uuid, 'Firebase', 3),
-    ('45b522f5-a849-4bb8-8a4f-029a59b7f441'::uuid, 'Vite', 4),
-    ('45b522f5-a849-4bb8-8a4f-029a59b7f441'::uuid, 'MirageJS', 5),
-
-    -- eab580f3-06e9-4a97-9fd5-ead56160fb67
-    ('eab580f3-06e9-4a97-9fd5-ead56160fb67'::uuid, 'React', 1),
-    ('eab580f3-06e9-4a97-9fd5-ead56160fb67'::uuid, 'TypeScript', 2),
-    ('eab580f3-06e9-4a97-9fd5-ead56160fb67'::uuid, 'Vite', 3),
-    ('eab580f3-06e9-4a97-9fd5-ead56160fb67'::uuid, 'i18next', 4),
-    ('eab580f3-06e9-4a97-9fd5-ead56160fb67'::uuid, 'CSS', 5)  -- will map to CSS3
-)
-, norm AS (
-  SELECT
-    project_id,
-    CASE
-      WHEN lower(skill_name) = 'css' THEN 'CSS3'
-      WHEN lower(skill_name) = 'typescript' THEN 'TypeScript'
-      ELSE skill_name
-    END AS skill_name,
-    ord
-  FROM rel
-)
-, j AS (
-  SELECT n.project_id, s.id AS skill_id, n.ord
-  FROM norm n
-  JOIN skills s ON lower(s.name) = lower(n.skill_name)
-)
-INSERT INTO project_skills (project_id, skill_id, "order")
-SELECT j.project_id, j.skill_id, j.ord
-FROM j
-ON CONFLICT (project_id, skill_id) DO UPDATE
-  SET "order" = LEAST(project_skills."order", EXCLUDED."order");
+    WITH proj AS (
+      SELECT id, technologies
+      FROM projects
+      WHERE technologies IS NOT NULL
+        AND jsonb_typeof(technologies) = 'array'
+    ),
+    raw AS (
+      SELECT p.id AS project_id, e.val, e.ord::int AS ord
+      FROM proj p
+      CROSS JOIN LATERAL jsonb_array_elements(p.technologies) WITH ORDINALITY AS e(val, ord)
+    ),
+    extracted AS (
+      SELECT
+        project_id,
+        ord,
+        CASE
+          WHEN jsonb_typeof(val) = 'string' THEN btrim(val::text, '"')
+          WHEN jsonb_typeof(val) = 'object' THEN NULLIF(val->>'name', '')
+          ELSE NULL
+        END AS skill_raw
+      FROM raw
+    ),
+    canon AS (
+      SELECT
+        project_id,
+        ord,
+        CASE
+          WHEN skill_raw IS NULL THEN NULL
+          WHEN lower(skill_raw) = 'typescript' THEN 'TypeScript'
+          WHEN lower(skill_raw) = 'javascript' THEN 'JavaScript'
+          WHEN lower(skill_raw) = 'css' THEN 'CSS3'
+          ELSE skill_raw
+        END AS skill_name
+      FROM extracted
+    ),
+    clean AS (
+      SELECT project_id, ord, skill_name
+      FROM canon
+      WHERE skill_name IS NOT NULL AND length(skill_name) > 0
+    ),
+    -- Ensure any new names found in projects are present in skills
+    ins_skills AS (
+      INSERT INTO skills (name)
+      SELECT DISTINCT c.skill_name
+      FROM clean c
+      LEFT JOIN skills s ON lower(s.name) = lower(c.skill_name)
+      WHERE s.id IS NULL
+      RETURNING 1
+    )
+    INSERT INTO project_skills (project_id, skill_id, "order")
+    SELECT c.project_id, s.id, c.ord
+    FROM clean c
+    JOIN skills s ON lower(s.name) = lower(c.skill_name)
+    ON CONFLICT (project_id, skill_id) DO UPDATE
+      SET "order" = LEAST(project_skills."order", EXCLUDED."order");
+  END IF;
+END$$;
 
 -- 5) Optional convenience view
 CREATE OR REPLACE VIEW v_projects_with_skills AS

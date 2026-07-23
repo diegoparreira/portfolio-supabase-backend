@@ -355,6 +355,11 @@ enabled = true
 verify_jwt = false
 entrypoint = "./functions/projects/get-projects/index.ts"
 
+[functions.create-project]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/projects/create-project/index.ts"
+
 [functions.get-certifications]
 enabled = true
 verify_jwt = false
